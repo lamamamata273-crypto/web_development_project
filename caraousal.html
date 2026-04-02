@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caraousal</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .caraousal{
+            width: 400px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            margin: 30px auto;
+            
+        }
+       
+        
+        .images{
+            display: flex;
+            width: 100%;
+        }
+        img{
+            width: 400px;
+            height: 300px;
+        }
+        .progress{
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: rgb(75, 177, 255);
+            transition: width 5s linear;
+        }
+        button{
+            position: absolute;
+            top: 50%;
+            color: white;
+            padding: 10px;
+            background-color: black;
+            transform: translateY(-50%);
+        }
+        .next{
+            left: 10px;
+        }
+        .prev{
+            right: 10px;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="caraousal">
+        <div class="images" id="images">
+            <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="">
+            <img src="https://i.pinimg.com/736x/d7/e2/c2/d7e2c2576131eda7ca73a8599f48d29a.jpg" alt="">
+            <img src="https://i.pinimg.com/736x/02/59/69/0259699a168aea21ba838cd4873a1fdc.jpg" alt="">
+            <img src="https://i.pinimg.com/736x/ac/fc/ff/acfcff8363dfb3d9f010bea9c67e5769.jpg" alt="">
+            
+        <button class="next" onclick="nextImage()"><</button>
+        <button class="prev" onclick="prevImage()">></button>
+        <div class="progress" id="progress"></div>
+
+       
+
+    </div>
+    
+</body>
+<script>
+    let images = document.getElementById('images')
+    let totalimages = images.children.lenght;
+    let index = 0;
+    let progress = document.getElementById('progress')
+
+    function showImage(){
+        images.style.transform =`translateX(${-index * 500}px)`;
+        resetProgress();
+    }
+
+    function nextImage(){
+        index = (index + 1) % totalimages;
+        showImage();
+        console.log("button clicked");
+    }
+
+    function prevImage(){
+        index = (index - 1 + totalimages) % totalimages;
+        showImage();
+    }
+    let imageInterval;
+
+    function startInterval(){
+        imageInterval = setInterval(() => {
+            index = (index + 1) % totalimages;
+            showImage();
+        }, 5000);
+    }
+
+    function resetProgress(){
+        progress.style.transition = "none";
+        progress.style.width = "0%";
+
+        setTimeout(() => {
+            progress.style.transition = "width 5s linear";
+            progress.style.width = "100%";
+        }, 50);
+    }
+
+    startInterval();
+    resetProgress();
+
+    
+</script>
+</html>
